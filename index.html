@@ -218,36 +218,51 @@ for (let i = 5; i <= 14; i++) {
 
   document.getElementById("ages").appendChild(b);
 }
+  
+let speechQueueId = 0;
 
 function speak(text, callback) {
   if (!("speechSynthesis" in window)) {
-    if (callback) setTimeout(callback, 1500);
+    if (callback) callback();
     return;
   }
 
+  const currentId = ++speechQueueId;
+
   speechSynthesis.cancel();
+  emmaSpeaking = false;
 
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
-  utterance.rate = 0.9;
-  utterance.pitch = 1.15;
+  setTimeout(() => {
+    if (currentId !== speechQueueId) return;
 
-  utterance.onstart = () => {
-    emmaSpeaking = true;
-  };
+    const utterance = new SpeechSynthesisUtterance(text);
 
-  utterance.onend = () => {
-    emmaSpeaking = false;
-    if (callback) callback();
-  };
+    utterance.lang = "en-US";
+    utterance.rate = 0.85;
+    utterance.pitch = 1.1;
 
-  utterance.onerror = () => {
-    emmaSpeaking = false;
-    if (callback) callback();
-  };
+    utterance.onstart = () => {
+      if (currentId === speechQueueId) {
+        emmaSpeaking = true;
+      }
+    };
 
-  emmaSpeaking = true;
-  speechSynthesis.speak(utterance);
+    utterance.onend = () => {
+      if (currentId !== speechQueueId) return;
+
+      emmaSpeaking = false;
+      if (callback) callback();
+    };
+
+    utterance.onerror = () => {
+      if (currentId !== speechQueueId) return;
+
+      emmaSpeaking = false;
+      if (callback) callback();
+    };
+
+    speechSynthesis.speak(utterance);
+  }, 200);
 }
 
 function startTest() {
