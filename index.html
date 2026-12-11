@@ -157,54 +157,143 @@ button:active{transform:scale(.97)}
  </section>
 </div>
 <script>
-let selectedAge=0;
-let current=0;
-const questions=[
- {q:"What is your name?",hint:"You can say: My name is...",options:["My name is Alex","I am happy"]},
- {q:"How old are you?",hint:"You can say: I am ... years old.",options:["I am 8 years old","I like pizza"]},
- {q:"What is your favourite animal?",hint:"Look at the animals!",options:["I like cats","I like dogs","I like lions"]},
- {q:"What colour do you like?",hint:"Choose your favourite colour!",options:["Red","Blue","Green"]},
- {q:"What do you like to do?",hint:"Tell Emma about your hobbies!",options:["I like football","I like drawing","I like music"]}
+
+let selectedAge = 0;
+let current = 0;
+let recognition = null;
+let speaking = false;
+
+const questions = [
+  "What is your name?",
+  "How old are you?",
+  "What is your favourite animal?",
+  "What colour do you like?",
+  "What do you like to do?"
 ];
-for(let i=5;i<=14;i++){
- const b=document.createElement("div");
- b.className="age";b.textContent=i;
- b.onclick=()=>{
-  selectedAge=i;
-  document.querySelectorAll(".age").forEach(x=>x.classList.remove("selected"));
-  b.classList.add("selected");
- };
- document.getElementById("ages").appendChild(b);
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
 }
-function show(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
+
+for (let i = 5; i <= 14; i++) {
+  const b = document.createElement("div");
+  b.className = "age";
+  b.textContent = i;
+  b.onclick = () => {
+    selectedAge = i;
+    document.querySelectorAll(".age").forEach(x => x.classList.remove("selected"));
+    b.classList.add("selected");
+  };
+  document.getElementById("ages").appendChild(b);
 }
-function startTest(){
- if(!selectedAge){alert("Please choose your age first!");return;}
- current=0;show("test");renderQuestion();
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "en-US";
+  utterance.rate = 0.85;
+  utterance.pitch = 1.15;
+
+  speechSynthesis.speak(utterance);
 }
-function renderQuestion(){
- const item=questions[current];
- document.getElementById("question").textContent=item.q;
- document.getElementById("hint").textContent=item.hint;
- document.getElementById("bar").style.width=((current+1)/questions.length*100)+"%";
- document.getElementById("micStatus").textContent="Tap the microphone to speak";
- const box=document.getElementById("options");box.innerHTML="";
- item.options.forEach(option=>{
-  const b=document.createElement("button");
-  b.className="option";b.textContent=option;
-  b.onclick=()=>document.getElementById("micStatus").textContent="Great choice! 🌟";
-  box.appendChild(b);
- });
+
+function startTest() {
+  if (!selectedAge) {
+    alert("Please choose your age first!");
+    return;
+  }
+
+  current = 0;
+  show("test");
+  renderQuestion();
 }
-function micDemo(){
- document.getElementById("micStatus").textContent="🎤 Microphone interaction will be connected in the next development step.";
+
+function renderQuestion() {
+  const question = questions[current];
+
+  document.getElementById("question").textContent = question;
+  document.getElementById("hint").textContent = "Listen to Emma and answer in English!";
+  document.getElementById("bar").style.width =
+    ((current + 1) / questions.length * 100) + "%";
+
+  document.getElementById("micStatus").textContent =
+    "Listen to Emma, then tap the microphone to answer.";
+
+  document.getElementById("options").style.display = "none";
+
+  speak(question);
 }
-function nextQuestion(){
- current++;
- if(current>=questions.length){show("finish");return;}
- renderQuestion();
+
+function micDemo() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    document.getElementById("micStatus").textContent =
+      "Speech recognition is not supported. Please use Google Chrome.";
+    return;
+  }
+
+  if (speaking) return;
+
+  recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  document.getElementById("micStatus").textContent =
+    "🎤 I'm listening! Speak in English...";
+
+  recognition.onresult = (event) => {
+    const answer = event.results[0][0].transcript;
+
+    document.getElementById("micStatus").textContent =
+      "You said: " + answer;
+
+    speak("Great job! Thank you for your answer!");
+  };
+
+  recognition.onerror = (event) => {
+    document.getElementById("micStatus").textContent =
+      event.error === "not-allowed"
+        ? "Please allow microphone access in your browser."
+        : "I couldn't hear you. Let's try again!";
+  };
+
+  recognition.onend = () => {
+    speaking = false;
+  };
+
+  speaking = true;
+
+  try {
+    recognition.start();
+  } catch (error) {
+    speaking = false;
+    document.getElementById("micStatus").textContent =
+      "Please wait a moment and try again.";
+  }
+}
+
+function nextQuestion() {
+  if (recognition && speaking) {
+    recognition.stop();
+  }
+
+  current++;
+
+  if (current >= questions.length) {
+    speechSynthesis.cancel();
+    show("finish");
+    speak("Amazing job! You finished your English adventure!");
+    return;
+  }
+
+  renderQuestion();
 }
 </script>
 </body>
