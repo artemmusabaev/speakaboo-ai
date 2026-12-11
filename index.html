@@ -455,45 +455,76 @@ function micDemo() {
     "🎤 I'm listening! Speak in English...";
 
   recognition.onresult = (event) => {
-  
-recognition.onresult = (event) => {
-  const answer = event.results[0][0].transcript;
+    const answer = event.results[0][0].transcript;
 
-  answers.push({
-    question: document.getElementById("question").textContent,
-    answer: answer
-  });
+    answers.push({
+      question: document.getElementById("question").textContent,
+      answer: answer
+    });
 
-  document.getElementById("micStatus").textContent =
-    "You said: " + answer;
+    document.getElementById("micStatus").textContent =
+      "You said: " + answer;
 
-  const reaction = analyzeAnswer(answer);
-  const followUp = isFollowUp ? null : getAdaptiveQuestion(answer);
+    const reaction = analyzeAnswer(answer);
+    const followUp = isFollowUp
+      ? null
+      : getAdaptiveQuestion(answer);
 
-  advancing = true;
+    advancing = true;
 
-  if (followUp) {
-    adaptiveQuestion = followUp;
-    isFollowUp = true;
+    if (followUp) {
+      adaptiveQuestion = followUp;
+      isFollowUp = true;
 
-    setTimeout(() => {
       speak(reaction, () => {
         setTimeout(() => {
           document.getElementById("question").textContent = followUp;
-          document.getElementById("micStatus").textContent =
-            "Listen to Emma, then answer.";
 
           speak(followUp, () => {
             document.getElementById("micStatus").textContent =
               "Your turn! Tap the microphone and speak.";
+
+            // Теперь ждём ответа ребёнка.
             advancing = false;
           });
         }, 500);
       });
-    }, 400);
 
-    return;
+      return;
+    }
+
+    speak(reaction, () => {
+      setTimeout(() => {
+        advancing = false;
+        nextQuestion();
+      }, 900);
+    });
+  };
+
+  recognition.onerror = (event) => {
+    listening = false;
+    advancing = false;
+
+    document.getElementById("micStatus").textContent =
+      event.error === "not-allowed"
+        ? "Please allow microphone access in your browser."
+        : "I couldn't hear you. Let's try again!";
+  };
+
+  recognition.onend = () => {
+    listening = false;
+  };
+
+  listening = true;
+
+  try {
+    recognition.start();
+  } catch (error) {
+    listening = false;
+    document.getElementById("micStatus").textContent =
+      "Please wait a moment and try again.";
   }
+}
 
   setTimeout(() => {
     speak(reaction, () => {
