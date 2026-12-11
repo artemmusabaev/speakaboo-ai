@@ -165,6 +165,8 @@ let listening = false;
 let emmaSpeaking = false;
 let advancing = false;
 let answers = [];
+let adaptiveQuestion = null;
+let isFollowUp = false;
 
 const questionSets = {
   little: [
@@ -306,6 +308,20 @@ function findWord(text, words) {
     new RegExp("\\b" + word + "\\b", "i").test(text)
   );
 }
+function getAnswerLevel(answer) {
+  const words = answer.trim().split(/\s+/).filter(Boolean);
+
+  if (words.length <= 2) {
+    return "basic";
+  }
+
+  if (words.length <= 7) {
+    return "medium";
+  }
+
+  return "advanced";
+}
+
 
 function analyzeAnswer(answer) {
   const text = answer.toLowerCase().trim();
@@ -415,7 +431,7 @@ function analyzeAnswer(answer) {
 
     return "Wow! That sounds like a lot of fun! " + randomReaction();
   }
-  
+
 }
 
 function micDemo() {
@@ -439,12 +455,85 @@ function micDemo() {
     "🎤 I'm listening! Speak in English...";
 
   recognition.onresult = (event) => {
-    const answer = event.results[0][0].transcript;
+  
+recognition.onresult = (event) => {
+  const answer = event.results[0][0].transcript;
 
-    answers.push({
-      question: getQuestions()[current],
-      answer: answer
+  answers.push({
+    question: document.getElementById("question").textContent,
+    answer: answer
+  });
+
+  document.getElementById("micStatus").textContent =
+    "You said: " + answer;
+
+  const reaction = analyzeAnswer(answer);
+  const followUp = isFollowUp ? null : getAdaptiveQuestion(answer);
+
+  advancing = true;
+
+  if (followUp) {
+    adaptiveQuestion = followUp;
+    isFollowUp = true;
+
+    setTimeout(() => {
+      speak(reaction, () => {
+        setTimeout(() => {
+          document.getElementById("question").textContent = followUp;
+          document.getElementById("micStatus").textContent =
+            "Listen to Emma, then answer.";
+
+          speak(followUp, () => {
+            document.getElementById("micStatus").textContent =
+              "Your turn! Tap the microphone and speak.";
+            advancing = false;
+          });
+        }, 500);
+      });
+    }, 400);
+
+    return;
+  }
+
+  setTimeout(() => {
+    speak(reaction, () => {
+      setTimeout(() => {
+        advancing = false;
+        nextQuestion();
+      }, 900);
     });
+  }, 400);
+};
+
+  }
+
+  if (current === 3) {
+    if (level === "basic") {
+      return "Do you like bright colours?";
+    }
+
+    if (level === "medium") {
+      return "Where can you see your favourite colour?";
+    }
+
+    return "How do colours make you feel, and why?";
+  }
+
+  if (current === 4) {
+    if (level === "basic") {
+      return "Do you like playing games?";
+    }
+
+    if (level === "medium") {
+      return "Who do you enjoy doing this activity with?";
+    }
+
+    return "Why is this activity important or interesting to you?";
+  }
+
+  return null;
+}
+
 
     document.getElementById("micStatus").textContent =
       "You said: " + answer;
@@ -486,6 +575,8 @@ function micDemo() {
 }
 
 function nextQuestion() {
+isFollowUp = false;
+adaptiveQuestion = null;
   if (recognition && listening) {
     recognition.stop();
   }
