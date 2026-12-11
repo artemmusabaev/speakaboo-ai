@@ -7,276 +7,337 @@
 <title>Speakaboo AI</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:#263052;
+  background:linear-gradient(135deg,#f4eaff,#e5f6ff,#fff1e5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #263052;
-  background: linear-gradient(135deg, #f4eaff, #e5f6ff, #fff1e5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+.app{
+  width:100%;
+  max-width:460px;
+  background:white;
+  border-radius:30px;
+  padding:24px;
+  box-shadow:0 18px 60px #5c4c9220;
+  text-align:center;
 }
 
-.app {
-  width: 100%;
-  max-width: 460px;
-  background: white;
-  border-radius: 30px;
-  padding: 24px;
-  box-shadow: 0 18px 60px #5c4c9220;
-  text-align: center;
+.logo{
+  font-size:25px;
+  font-weight:900;
+  color:#7655dc;
+  letter-spacing:-1px;
 }
 
-.logo {
-  font-size: 25px;
-  font-weight: 900;
-  color: #7655dc;
-  letter-spacing: -1px;
+.logo span{color:#ff9b48}
+
+.tag{
+  font-size:12px;
+  color:#9b94b3;
+  margin-top:5px;
 }
 
-.logo span {
-  color: #ff9b48;
+.character{
+  width:190px;
+  height:210px;
+  margin:20px auto 10px;
+  position:relative;
+  animation:bounce 3s infinite ease-in-out;
 }
 
-.tag {
-  font-size: 12px;
-  color: #9b94b3;
-  margin-top: 5px;
+@keyframes bounce{
+  50%{transform:translateY(-9px)}
 }
 
-.character {
-  width: 190px;
-  height: 210px;
-  margin: 20px auto 10px;
-  position: relative;
-  animation: bounce 3s infinite ease-in-out;
+.hair{
+  position:absolute;
+  top:10px;
+  left:35px;
+  width:120px;
+  height:125px;
+  background:#59352e;
+  border-radius:55% 55% 40% 40%;
 }
 
-@keyframes bounce {
-  50% { transform: translateY(-9px); }
+.face{
+  position:absolute;
+  top:29px;
+  left:48px;
+  width:95px;
+  height:112px;
+  background:#ffcfaa;
+  border-radius:48% 48% 45% 45%;
+  z-index:2;
 }
 
-.hair {
-  position: absolute;
-  top: 10px;
-  left: 35px;
-  width: 120px;
-  height: 125px;
-  background: #59352e;
-  border-radius: 55% 55% 40% 40%;
+.eye{
+  position:absolute;
+  top:43px;
+  width:10px;
+  height:14px;
+  background:#342b42;
+  border-radius:50%;
 }
 
-.face {
-  position: absolute;
-  top: 29px;
-  left: 48px;
-  width: 95px;
-  height: 112px;
-  background: #ffcfaa;
-  border-radius: 48% 48% 45% 45%;
-  z-index: 2;
+.eye.left{left:23px}
+.eye.right{right:23px}
+
+.cheek{
+  position:absolute;
+  top:68px;
+  width:18px;
+  height:10px;
+  background:#fa9c9a;
+  border-radius:50%;
+  opacity:.7;
 }
 
-.eye {
-  position: absolute;
-  top: 43px;
-  width: 10px;
-  height: 14px;
-  background: #342b42;
-  border-radius: 50%;
+.cheek.left{left:9px}
+.cheek.right{right:9px}
+
+.smile{
+  position:absolute;
+  top:68px;
+  left:36px;
+  width:24px;
+  height:13px;
+  border-bottom:3px solid #a94f50;
+  border-radius:0 0 50% 50%;
 }
 
-.eye.left { left: 23px; }
-.eye.right { right: 23px; }
-
-.cheek {
-  position: absolute;
-  top: 68px;
-  width: 18px;
-  height: 10px;
-  background: #fa9c9a;
-  border-radius: 50%;
-  opacity: .7;
+.hair-fringe{
+  position:absolute;
+  top:25px;
+  left:44px;
+  width:100px;
+  height:42px;
+  background:#59352e;
+  border-radius:60% 40% 50% 30%;
+  z-index:3;
+  transform:rotate(-5deg);
 }
 
-.cheek.left { left: 9px; }
-.cheek.right { right: 9px; }
-
-.smile {
-  position: absolute;
-  top: 68px;
-  left: 36px;
-  width: 24px;
-  height: 13px;
-  border-bottom: 3px solid #a94f50;
-  border-radius: 0 0 50% 50%;
+.body-character{
+  position:absolute;
+  bottom:0;
+  left:28px;
+  width:135px;
+  height:85px;
+  background:linear-gradient(140deg,#9874f6,#6845cf);
+  border-radius:55px 55px 22px 22px;
 }
 
-.hair-fringe {
-  position: absolute;
-  top: 25px;
-  left: 44px;
-  width: 100px;
-  height: 42px;
-  background: #59352e;
-  border-radius: 60% 40% 50% 30%;
-  z-index: 3;
-  transform: rotate(-5deg);
+.body-character:after{
+  content:"";
+  position:absolute;
+  top:18px;
+  left:48px;
+  width:38px;
+  height:35px;
+  border:3px solid #c4b1ff;
+  border-radius:50%;
 }
 
-.body-character {
-  position: absolute;
-  bottom: 0;
-  left: 28px;
-  width: 135px;
-  height: 85px;
-  background: linear-gradient(140deg, #9874f6, #6845cf);
-  border-radius: 55px 55px 22px 22px;
+.hand{
+  position:absolute;
+  z-index:4;
+  top:117px;
+  right:5px;
+  font-size:35px;
+  transform:rotate(20deg);
+  animation:wave 1s infinite alternate;
 }
 
-.body-character:after {
-  content: "";
-  position: absolute;
-  top: 18px;
-  left: 48px;
-  width: 38px;
-  height: 35px;
-  border: 3px solid #c4b1ff;
-  border-radius: 50%;
+@keyframes wave{
+  to{transform:rotate(-20deg)}
 }
 
-.hand {
-  position: absolute;
-  z-index: 4;
-  top: 117px;
-  right: 5px;
-  font-size: 35px;
-  transform: rotate(20deg);
-  animation: wave 1s infinite alternate;
+h1{
+  font-size:25px;
+  margin:10px 0 8px;
 }
 
-@keyframes wave {
-  to { transform: rotate(-20deg); }
+.subtitle{
+  color:#85849c;
+  font-size:14px;
+  line-height:1.5;
 }
 
-h1 {
-  font-size: 25px;
-  margin: 10px 0 8px;
+button{
+  width:100%;
+  border:0;
+  border-radius:16px;
+  padding:16px;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  margin-top:12px;
+  transition:.2s;
 }
 
-.subtitle {
-  color: #85849c;
-  font-size: 14px;
-  line-height: 1.5;
+button:active{transform:scale(.97)}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
 }
 
-button {
-  width: 100%;
-  border: 0;
-  border-radius: 16px;
-  padding: 16px;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-  margin-top: 12px;
-  transition: .2s;
+.primary{
+  background:linear-gradient(100deg,#8664ee,#6546d1);
+  color:white;
 }
 
-button:active {
-  transform: scale(.97);
+.secondary{
+  background:#f1edff;
+  color:#7454d8;
 }
 
-.primary {
-  background: linear-gradient(100deg, #8664ee, #6546d1);
-  color: white;
+.ages{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin:18px 0;
 }
 
-.secondary {
-  background: #f1edff;
-  color: #7454d8;
+.age{
+  border:2px solid #eee9fb;
+  border-radius:13px;
+  padding:10px 13px;
+  cursor:pointer;
+  font-weight:bold;
+  color:#716b88;
 }
 
-.ages {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 18px 0;
+.age.selected{
+  background:#eee8ff;
+  border-color:#8564e8;
+  color:#6846cf;
 }
 
-.age {
-  border: 2px solid #eee9fb;
-  border-radius: 13px;
-  padding: 10px 13px;
-  cursor: pointer;
-  font-weight: bold;
-  color: #716b88;
+.screen{display:none}
+.screen.active{display:block}
+
+.progress{
+  height:8px;
+  background:#eeeaf8;
+  border-radius:20px;
+  margin:20px 0;
 }
 
-.age.selected {
-  background: #eee8ff;
-  border-color: #8564e8;
-  color: #6846cf;
+.progress div{
+  height:100%;
+  width:0;
+  background:#8664ee;
+  border-radius:20px;
+  transition:.4s;
 }
 
-.screen {
-  display: none;
+.question{
+  background:#f7f4ff;
+  border-radius:20px;
+  padding:20px;
+  font-size:21px;
+  font-weight:800;
+  margin:18px 0;
 }
 
-.screen.active {
-  display: block;
+.mic{
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:#8865ee;
+  color:white;
+  font-size:30px;
+  margin:15px auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 7px 20px #8865ee55;
 }
 
-.progress {
-  height: 8px;
-  background: #eeeaf8;
-  border-radius: 20px;
-  margin: 20px 0;
+.mic.listening{
+  background:#ef7777;
+  animation:pulse 1s infinite;
 }
 
-.progress div {
-  height: 100%;
-  width: 10%;
-  background: #8664ee;
-  border-radius: 20px;
-  transition: .4s;
+@keyframes pulse{
+  50%{transform:scale(1.08)}
 }
 
-.question {
-  background: #f7f4ff;
-  border-radius: 20px;
-  padding: 20px;
-  font-size: 21px;
-  font-weight: 800;
-  margin: 18px 0;
+.note{
+  font-size:12px;
+  color:#aaa;
+  margin-top:15px;
 }
 
-.mic {
-  width: 78px;
-  height: 78px;
-  border-radius: 50%;
-  background: #8865ee;
-  color: white;
-  font-size: 30px;
-  margin: 15px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 7px 20px #8865ee55;
+.report{
+  text-align:left;
+  background:#f7f4ff;
+  padding:16px;
+  border-radius:16px;
+  margin-top:20px;
+  overflow-wrap:anywhere;
 }
 
-.note {
-  font-size: 12px;
-  color: #aaa;
-  margin-top: 15px;
+.report h3{
+  margin-top:0;
+  color:#6846cf;
 }
+
+.report-item{
+  border-bottom:1px solid #e5def8;
+  padding:10px 0;
+}
+
+.report-item:last-child{border:0}
+
+.report-label{
+  color:#8b83a4;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.report-answer{
+  font-weight:600;
+  line-height:1.5;
+}
+
+.report-stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:15px 0;
+}
+
+.stat{
+  background:white;
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+}
+
+.stat strong{
+  display:block;
+  color:#6846cf;
+  font-size:22px;
+}
+
+.stat span{
+  font-size:11px;
+  color:#8b83a4;
+}
+
 </style>
 </head>
 
@@ -286,6 +347,8 @@ button:active {
 
   <div class="logo">Speakaboo<span>★</span></div>
   <div class="tag">YOUR FRIENDLY ENGLISH ADVENTURE</div>
+
+  <!-- WELCOME -->
 
   <section id="welcome" class="screen active">
 
@@ -323,6 +386,9 @@ button:active {
 
   </section>
 
+
+  <!-- TEST -->
+
   <section id="test" class="screen">
 
     <div class="character" style="transform:scale(.8);margin-top:0;margin-bottom:0">
@@ -351,25 +417,28 @@ button:active {
       Take your time. You can do it!
     </p>
 
-    <div class="mic" onclick="micDemo()">🎤</div>
+    <div class="mic" id="micButton" onclick="micDemo()">🎤</div>
 
     <p id="micStatus" class="subtitle">
       Tap the microphone to speak
     </p>
 
-    <button class="secondary" onclick="nextQuestion()">
-      NEXT QUESTION →
+    <button class="secondary" id="skipButton" onclick="skipQuestion()">
+      SKIP QUESTION →
     </button>
 
     <p class="note">
-      Demo version · Voice AI will be connected soon
+      Speak clearly in English. Emma is listening!
     </p>
 
   </section>
 
+
+  <!-- FINISH -->
+
   <section id="finish" class="screen">
 
-    <div style="font-size:75px;margin:35px">🏆</div>
+    <div style="font-size:75px;margin:25px">🏆</div>
 
     <h1>Amazing job!</h1>
 
@@ -377,29 +446,50 @@ button:active {
       You completed your English adventure with Emma!
     </p>
 
-    <p style="font-size:45px">⭐ ⭐ ⭐</p>
+    <div id="report" class="report"></div>
 
-    <button class="primary" onclick="location.reload()">
+    <button class="primary" onclick="copyReport()">
+      COPY REPORT
+    </button>
+
+    <button class="secondary" onclick="location.reload()">
       PLAY AGAIN
     </button>
+
+    <p class="note">
+      Preliminary speaking observations · Demo version
+    </p>
 
   </section>
 
 </div>
 
+
 <script>
+
+// =====================================
+// 1. GLOBAL VARIABLES
+// =====================================
 
 let selectedAge = 0;
 let current = 0;
+
 let recognition = null;
 
 let listening = false;
 let emmaSpeaking = false;
 let advancing = false;
+let isFollowUp = false;
 
 let answers = [];
-let isFollowUp = false;
+
 let speechQueueId = 0;
+let testFinished = false;
+
+
+// =====================================
+// 2. QUESTIONS BY AGE
+// =====================================
 
 const questionSets = {
 
@@ -430,13 +520,13 @@ const questionSets = {
 };
 
 
-function getQuestions() {
+function getQuestions(){
 
-  if (selectedAge <= 7) {
+  if(selectedAge <= 7){
     return questionSets.little;
   }
 
-  if (selectedAge <= 10) {
+  if(selectedAge <= 10){
     return questionSets.middle;
   }
 
@@ -445,7 +535,11 @@ function getQuestions() {
 }
 
 
-function show(id) {
+// =====================================
+// 3. SCREEN MANAGEMENT
+// =====================================
+
+function show(id){
 
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
@@ -456,9 +550,11 @@ function show(id) {
 }
 
 
-// Создание кнопок возраста
+// =====================================
+// 4. AGE BUTTONS
+// =====================================
 
-for (let i = 5; i <= 14; i++) {
+for(let i = 5; i <= 14; i++){
 
   const button = document.createElement("div");
 
@@ -482,15 +578,17 @@ for (let i = 5; i <= 14; i++) {
 }
 
 
-// Голос Эммы
+// =====================================
+// 5. EMMA VOICE
+// =====================================
 
-function speak(text, callback) {
+function speak(text, callback){
 
-  if (!("speechSynthesis" in window)) {
+  if(!("speechSynthesis" in window)){
 
     emmaSpeaking = false;
 
-    if (callback) callback();
+    if(callback) callback();
 
     return;
 
@@ -504,7 +602,7 @@ function speak(text, callback) {
 
   setTimeout(() => {
 
-    if (currentId !== speechQueueId) return;
+    if(currentId !== speechQueueId) return;
 
     const utterance = new SpeechSynthesisUtterance(text);
 
@@ -514,7 +612,7 @@ function speak(text, callback) {
 
     utterance.onstart = () => {
 
-      if (currentId === speechQueueId) {
+      if(currentId === speechQueueId){
         emmaSpeaking = true;
       }
 
@@ -522,36 +620,38 @@ function speak(text, callback) {
 
     utterance.onend = () => {
 
-      if (currentId !== speechQueueId) return;
+      if(currentId !== speechQueueId) return;
 
       emmaSpeaking = false;
 
-      if (callback) callback();
+      if(callback) callback();
 
     };
 
     utterance.onerror = () => {
 
-      if (currentId !== speechQueueId) return;
+      if(currentId !== speechQueueId) return;
 
       emmaSpeaking = false;
 
-      if (callback) callback();
+      if(callback) callback();
 
     };
 
     speechSynthesis.speak(utterance);
 
-  }, 200);
+  },200);
 
 }
 
 
-// Начало теста
+// =====================================
+// 6. START TEST
+// =====================================
 
-function startTest() {
+function startTest(){
 
-  if (!selectedAge) {
+  if(!selectedAge){
 
     alert("Please choose your age first!");
 
@@ -559,14 +659,22 @@ function startTest() {
 
   }
 
+  if(recognition && listening){
+    recognition.stop();
+  }
+
   speechSynthesis.cancel();
+
+  speechQueueId++;
 
   current = 0;
   answers = [];
-  advancing = false;
+
   listening = false;
   emmaSpeaking = false;
+  advancing = false;
   isFollowUp = false;
+  testFinished = false;
 
   show("test");
 
@@ -575,15 +683,16 @@ function startTest() {
 }
 
 
-// Отображение вопроса
+// =====================================
+// 7. RENDER QUESTION
+// =====================================
 
-function renderQuestion() {
+function renderQuestion(){
 
   const questions = getQuestions();
 
-  const question = questions[current];
-
-  document.getElementById("question").textContent = question;
+  document.getElementById("question").textContent =
+    questions[current];
 
   document.getElementById("hint").textContent =
     "Listen to Emma and answer in English!";
@@ -592,9 +701,11 @@ function renderQuestion() {
     ((current + 1) / questions.length * 100) + "%";
 
   document.getElementById("micStatus").textContent =
-    "Listen to Emma, then tap the microphone to answer.";
+    "Listen to Emma, then tap the microphone.";
 
-  speak(question, () => {
+  document.getElementById("micButton").classList.remove("listening");
+
+  speak(questions[current], () => {
 
     document.getElementById("micStatus").textContent =
       "Your turn! Tap the microphone and speak.";
@@ -604,30 +715,34 @@ function renderQuestion() {
 }
 
 
-// Поиск ключевых слов
+// =====================================
+// 8. FIND KEYWORD
+// =====================================
 
-function findWord(text, words) {
+function findWord(text, words){
 
   return words.find(word => {
 
-    return new RegExp("\\b" + word + "\\b", "i").test(text);
+    return new RegExp("\\b" + word + "\\b","i").test(text);
 
   });
 
 }
 
 
-// Определение длины ответа
+// =====================================
+// 9. ANSWER LENGTH
+// =====================================
 
-function getAnswerLevel(answer) {
+function getAnswerLevel(answer){
 
   const words = answer.trim().split(/\s+/).filter(Boolean);
 
-  if (words.length <= 2) {
+  if(words.length <= 2){
     return "basic";
   }
 
-  if (words.length <= 7) {
+  if(words.length <= 7){
     return "medium";
   }
 
@@ -636,19 +751,21 @@ function getAnswerLevel(answer) {
 }
 
 
-// Дополнительные адаптивные вопросы
+// =====================================
+// 10. ADAPTIVE QUESTIONS
+// =====================================
 
-function getAdaptiveQuestion(answer) {
+function getAdaptiveQuestion(answer){
 
   const level = getAnswerLevel(answer);
 
-  if (current === 2) {
+  if(current === 2){
 
-    if (level === "basic") {
+    if(level === "basic"){
       return "Do you have a pet?";
     }
 
-    if (level === "medium") {
+    if(level === "medium"){
       return "What do you like about this animal?";
     }
 
@@ -656,13 +773,13 @@ function getAdaptiveQuestion(answer) {
 
   }
 
-  if (current === 3) {
+  if(current === 3){
 
-    if (level === "basic") {
+    if(level === "basic"){
       return "Do you like bright colours?";
     }
 
-    if (level === "medium") {
+    if(level === "medium"){
       return "Where can you see your favourite colour?";
     }
 
@@ -670,13 +787,13 @@ function getAdaptiveQuestion(answer) {
 
   }
 
-  if (current === 4) {
+  if(current === 4){
 
-    if (level === "basic") {
+    if(level === "basic"){
       return "Do you like playing games?";
     }
 
-    if (level === "medium") {
+    if(level === "medium"){
       return "Who do you enjoy doing this activity with?";
     }
 
@@ -689,9 +806,11 @@ function getAdaptiveQuestion(answer) {
 }
 
 
-// Реакция Эммы на ответы
+// =====================================
+// 11. EMMA REACTIONS
+// =====================================
 
-function analyzeAnswer(answer) {
+function analyzeAnswer(answer){
 
   const text = answer.toLowerCase().trim();
 
@@ -712,15 +831,17 @@ function analyzeAnswer(answer) {
   };
 
 
-  if (current === 0) {
+  // NAME
 
-    const nameMatch = answer.match(
+  if(current === 0){
+
+    const match = answer.match(
       /\b(?:my name is|i am|i'm|it's)\s+([a-z]+)/i
     );
 
-    const name = nameMatch ? nameMatch[1] : "";
+    const name = match ? match[1] : "";
 
-    if (name) {
+    if(name){
       return "Hello, " + name + "! It's so lovely to meet you!";
     }
 
@@ -729,36 +850,36 @@ function analyzeAnswer(answer) {
   }
 
 
-  if (current === 1) {
+  // AGE
 
-    const numberWords = {
-      five: 5,
-      six: 6,
-      seven: 7,
-      eight: 8,
-      nine: 9,
-      ten: 10,
-      eleven: 11,
-      twelve: 12,
-      thirteen: 13,
-      fourteen: 14
+  if(current === 1){
+
+    const numbers = {
+      five:5,
+      six:6,
+      seven:7,
+      eight:8,
+      nine:9,
+      ten:10,
+      eleven:11,
+      twelve:12,
+      thirteen:13,
+      fourteen:14
     };
 
-    const ageMatch = text.match(/\b([5-9]|1[0-4])\b/);
+    const digit = text.match(/\b([5-9]|1[0-4])\b/);
 
-    const wordMatch = Object.keys(numberWords).find(word => {
-
-      return new RegExp("\\b" + word + "\\b").test(text);
-
+    const word = Object.keys(numbers).find(item => {
+      return new RegExp("\\b" + item + "\\b").test(text);
     });
 
-    const age = ageMatch
-      ? ageMatch[1]
-      : wordMatch
-        ? numberWords[wordMatch]
+    const age = digit
+      ? digit[1]
+      : word
+        ? numbers[word]
         : null;
 
-    if (age) {
+    if(age){
       return "Wow! " + age + " years old! That's wonderful!";
     }
 
@@ -767,19 +888,23 @@ function analyzeAnswer(answer) {
   }
 
 
-  if (current === 2) {
+  // ANIMALS
+
+  if(current === 2){
 
     const animals = [
-      "elephant", "dolphin", "hamster", "turtle",
-      "rabbit", "monkey", "parrot", "panda",
-      "tiger", "horse", "bird", "fish",
-      "lion", "bear", "fox", "cat", "dog"
+      "elephant","dolphin","hamster","turtle",
+      "rabbit","monkey","parrot","panda",
+      "tiger","horse","bird","fish",
+      "lion","bear","fox","cat","dog"
     ];
 
-    const animal = findWord(text, animals);
+    const animal = findWord(text,animals);
 
-    if (animal) {
+    if(animal){
+
       return "Oh, " + animal + "! That's a lovely animal! I like them too!";
+
     }
 
     return "Animals are amazing! That's an interesting answer!";
@@ -787,18 +912,22 @@ function analyzeAnswer(answer) {
   }
 
 
-  if (current === 3) {
+  // COLOURS
+
+  if(current === 3){
 
     const colours = [
-      "purple", "yellow", "orange", "green",
-      "black", "white", "brown", "pink",
-      "blue", "red", "grey", "gray"
+      "purple","yellow","orange","green",
+      "black","white","brown","pink",
+      "blue","red","grey","gray"
     ];
 
-    const colour = findWord(text, colours);
+    const colour = findWord(text,colours);
 
-    if (colour) {
+    if(colour){
+
       return "Oh, " + colour + "! That's a beautiful colour!";
+
     }
 
     return "That's an interesting choice! Colours make the world beautiful!";
@@ -806,19 +935,23 @@ function analyzeAnswer(answer) {
   }
 
 
-  if (current === 4) {
+  // ACTIVITIES
+
+  if(current === 4){
 
     const activities = [
-      "basketball", "football", "swimming", "drawing",
-      "dancing", "singing", "reading", "cooking",
-      "painting", "running", "tennis", "gaming",
-      "music", "games"
+      "basketball","football","swimming","drawing",
+      "dancing","singing","reading","cooking",
+      "painting","running","tennis","gaming",
+      "music","games"
     ];
 
-    const activity = findWord(text, activities);
+    const activity = findWord(text,activities);
 
-    if (activity) {
+    if(activity){
+
       return "Oh, you like " + activity + "! That sounds so much fun!";
+
     }
 
     return randomReaction();
@@ -830,15 +963,17 @@ function analyzeAnswer(answer) {
 }
 
 
-// Работа с микрофоном
+// =====================================
+// 12. MICROPHONE
+// =====================================
 
-function micDemo() {
+function micDemo(){
 
   const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
 
-  if (!SpeechRecognition) {
+  if(!SpeechRecognition){
 
     document.getElementById("micStatus").textContent =
       "Speech recognition is not supported. Please use Google Chrome.";
@@ -848,7 +983,7 @@ function micDemo() {
   }
 
 
-  if (listening || emmaSpeaking || advancing) {
+  if(listening || emmaSpeaking || advancing || testFinished){
     return;
   }
 
@@ -857,22 +992,34 @@ function micDemo() {
 
   recognition.lang = "en-US";
   recognition.interimResults = false;
-  recognition.maxAlternatives = 3;
+  recognition.maxAlternatives = 1;
 
 
   document.getElementById("micStatus").textContent =
     "🎤 I'm listening! Speak in English...";
 
+  document.getElementById("micButton").classList.add("listening");
+
 
   recognition.onresult = (event) => {
 
-    const answer = event.results[0][0].transcript;
+    const answer = event.results[0][0].transcript.trim();
+
+    if(!answer){
+      document.getElementById("micStatus").textContent =
+        "I couldn't hear you. Please try again.";
+      return;
+    }
 
     answers.push({
 
       question: document.getElementById("question").textContent,
 
-      answer: answer
+      answer: answer,
+
+      words: answer.split(/\s+/).filter(Boolean).length,
+
+      type: isFollowUp ? "Follow-up" : "Main question"
 
     });
 
@@ -891,9 +1038,9 @@ function micDemo() {
     advancing = true;
 
 
-    // Если нужен дополнительный вопрос
+    // ADDITIONAL QUESTION
 
-    if (followUp) {
+    if(followUp){
 
       isFollowUp = true;
 
@@ -904,6 +1051,9 @@ function micDemo() {
           document.getElementById("question").textContent =
             followUp;
 
+          document.getElementById("hint").textContent =
+            "Emma has another question for you!";
+
           document.getElementById("micStatus").textContent =
             "Listen to Emma...";
 
@@ -912,13 +1062,11 @@ function micDemo() {
             document.getElementById("micStatus").textContent =
               "Your turn! Tap the microphone and speak.";
 
-            // Теперь ждём нового ответа ребёнка
-
             advancing = false;
 
           });
 
-        }, 500);
+        },500);
 
       });
 
@@ -927,7 +1075,7 @@ function micDemo() {
     }
 
 
-    // Ответ на дополнительный вопрос или обычный ответ
+    // NORMAL OR FOLLOW-UP ANSWER
 
     speak(reaction, () => {
 
@@ -937,7 +1085,7 @@ function micDemo() {
 
         nextQuestion();
 
-      }, 900);
+      },900);
 
     });
 
@@ -948,6 +1096,8 @@ function micDemo() {
 
     listening = false;
     advancing = false;
+
+    document.getElementById("micButton").classList.remove("listening");
 
     document.getElementById("micStatus").textContent =
       event.error === "not-allowed"
@@ -961,19 +1111,23 @@ function micDemo() {
 
     listening = false;
 
+    document.getElementById("micButton").classList.remove("listening");
+
   };
 
 
   listening = true;
 
 
-  try {
+  try{
 
     recognition.start();
 
-  } catch (error) {
+  }catch(error){
 
     listening = false;
+
+    document.getElementById("micButton").classList.remove("listening");
 
     document.getElementById("micStatus").textContent =
       "Please wait a moment and try again.";
@@ -983,39 +1137,291 @@ function micDemo() {
 }
 
 
-// Следующий вопрос
+// =====================================
+// 13. SKIP QUESTION
+// =====================================
 
-function nextQuestion() {
+function skipQuestion(){
 
-  if (advancing || emmaSpeaking) {
+  if(advancing || emmaSpeaking || listening || testFinished){
+    return;
+  }
+
+  answers.push({
+
+    question: document.getElementById("question").textContent,
+
+    answer: "No answer (skipped)",
+
+    words: 0,
+
+    type: isFollowUp ? "Follow-up" : "Main question"
+
+  });
+
+  nextQuestion();
+
+}
+
+
+// =====================================
+// 14. NEXT QUESTION
+// =====================================
+
+function nextQuestion(){
+
+  if(advancing || emmaSpeaking || listening || testFinished){
     return;
   }
 
   isFollowUp = false;
 
-  if (recognition && listening) {
-
-    recognition.stop();
-
-  }
-
   current++;
 
+  if(current >= getQuestions().length){
 
-  if (current >= getQuestions().length) {
-
-    speechSynthesis.cancel();
-
-    show("finish");
-
-    speak("Amazing job! You finished your English adventure!");
+    finishTest();
 
     return;
 
   }
 
-
   renderQuestion();
+
+}
+
+
+// =====================================
+// 15. REPORT
+// =====================================
+
+function escapeHTML(value){
+
+  return String(value).replace(/[&<>"']/g, char => {
+
+    const entities = {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    };
+
+    return entities[char];
+
+  });
+
+}
+
+
+function buildReport(){
+
+  const totalWords = answers.reduce((sum,item) => {
+    return sum + item.words;
+  },0);
+
+  const answered = answers.filter(item => {
+    return item.words > 0;
+  });
+
+  const averageWords = answered.length
+    ? (totalWords / answered.length).toFixed(1)
+    : "0";
+
+  const longAnswers = answered.filter(item => {
+    return item.words >= 8;
+  }).length;
+
+  const shortAnswers = answered.filter(item => {
+    return item.words <= 2;
+  }).length;
+
+  const mainAnswers = answers.filter(item => {
+    return item.type === "Main question";
+  }).length;
+
+  const followUpAnswers = answers.filter(item => {
+    return item.type === "Follow-up";
+  }).length;
+
+
+  let report = "";
+
+  report += "<h3>English speaking report</h3>";
+
+  report += `
+    <p><b>Age:</b> ${selectedAge}</p>
+  `;
+
+  report += `
+    <div class="report-stats">
+
+      <div class="stat">
+        <strong>${answered.length}</strong>
+        <span>Answers recorded</span>
+      </div>
+
+      <div class="stat">
+        <strong>${totalWords}</strong>
+        <span>Total words</span>
+      </div>
+
+      <div class="stat">
+        <strong>${averageWords}</strong>
+        <span>Average words per answer</span>
+      </div>
+
+      <div class="stat">
+        <strong>${followUpAnswers}</strong>
+        <span>Follow-up answers</span>
+      </div>
+
+    </div>
+  `;
+
+  report += "<h3>Response observations</h3>";
+
+  report += `
+    <p>Short answers (1–2 words): <b>${shortAnswers}</b></p>
+    <p>Longer answers (8+ words): <b>${longAnswers}</b></p>
+    <p>Main questions answered: <b>${mainAnswers}</b></p>
+    <p>Additional questions answered: <b>${followUpAnswers}</b></p>
+  `;
+
+  report += "<hr>";
+
+  report += "<h3>Child's answers</h3>";
+
+
+  answers.forEach((item,index) => {
+
+    report += `
+      <div class="report-item">
+
+        <div class="report-label">
+          ${escapeHTML(item.type)} · ${index + 1}
+        </div>
+
+        <p><b>${escapeHTML(item.question)}</b></p>
+
+        <div class="report-answer">
+          ${escapeHTML(item.answer)}
+        </div>
+
+        <div class="report-label">
+          ${item.words} words
+        </div>
+
+      </div>
+    `;
+
+  });
+
+
+  report += `
+    <p class="note">
+      This report contains preliminary observations based on recorded answers.
+      It does not represent a validated CEFR level or formal language assessment.
+    </p>
+  `;
+
+
+  return report;
+
+}
+
+
+// =====================================
+// 16. FINISH TEST
+// =====================================
+
+function finishTest(){
+
+  testFinished = true;
+
+  speechSynthesis.cancel();
+
+  speechQueueId++;
+
+  emmaSpeaking = false;
+  advancing = false;
+  listening = false;
+
+  show("finish");
+
+  document.getElementById("report").innerHTML =
+    buildReport();
+
+  speak("Amazing job! You finished your English adventure!");
+
+}
+
+
+// =====================================
+// 17. COPY REPORT
+// =====================================
+
+function copyReport(){
+
+  const totalWords = answers.reduce((sum,item) => {
+    return sum + item.words;
+  },0);
+
+  const answered = answers.filter(item => {
+    return item.words > 0;
+  });
+
+  const averageWords = answered.length
+    ? (totalWords / answered.length).toFixed(1)
+    : 0;
+
+  let text = "";
+
+  text += "SPEAKABOO ENGLISH REPORT\n";
+  text += "Age: " + selectedAge + "\n";
+  text += "Answers recorded: " + answered.length + "\n";
+  text += "Total words: " + totalWords + "\n";
+  text += "Average words per answer: " + averageWords + "\n\n";
+
+  text += "ANSWERS:\n\n";
+
+  answers.forEach((item,index) => {
+
+    text += (index + 1) + ". " + item.type + "\n";
+
+    text += "Question: " + item.question + "\n";
+
+    text += "Answer: " + item.answer + "\n";
+
+    text += "Words: " + item.words + "\n\n";
+
+  });
+
+  text += "Preliminary observations only. No validated CEFR level assigned.";
+
+  if(navigator.clipboard && navigator.clipboard.writeText){
+
+    navigator.clipboard.writeText(text)
+      .then(() => {
+
+        const button = document.querySelector("#finish .primary");
+
+        button.textContent = "COPIED! ✓";
+
+        setTimeout(() => {
+          button.textContent = "COPY REPORT";
+        },2000);
+
+      })
+      .catch(() => {
+        alert("Unable to copy. Please try again.");
+      });
+
+  }else{
+
+    alert("Clipboard is not available in this browser.");
+
+  }
 
 }
 
