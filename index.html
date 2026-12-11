@@ -1,279 +1,240 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Speakaboo AI — English Assessment</title>
+<title>Speakaboo AI</title>
 
 <style>
 :root {
-  --purple: #7865d8;
-  --purple-dark: #5c4ab5;
-  --pink: #ffb8c9;
-  --bg: #f7f5ff;
-  --text: #29263d;
-  --muted: #77748c;
-  --white: #ffffff;
-  --green: #48b88a;
+  --purple:#7865d8;
+  --dark:#5c4ab5;
+  --pink:#ffb8c9;
+  --bg:#f7f5ff;
+  --text:#29263d;
+  --muted:#77748c;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #f7f3ff, #fff4f5);
-  color: var(--text);
-  min-height: 100vh;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#f7f3ff,#fff4f5);
+  color:var(--text);
+  min-height:100vh;
 }
 
 button {
-  border: none;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 700;
-  border-radius: 15px;
-  padding: 14px 22px;
-  transition: 0.2s;
+  border:0;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:700;
+  border-radius:15px;
+  padding:14px 22px;
+  transition:.2s;
 }
 
-button:hover {
-  transform: translateY(-2px);
+button:hover { transform:translateY(-2px); }
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+  transform:none;
 }
 
-.primary {
-  background: var(--purple);
-  color: white;
-}
-
-.primary:hover {
-  background: var(--purple-dark);
-}
-
-.secondary {
-  background: #eeeafd;
-  color: var(--purple-dark);
-}
-
-.danger {
-  background: #fff0f0;
-  color: #d45d69;
-}
+.primary { background:var(--purple);color:white; }
+.secondary { background:#eeeafd;color:var(--dark); }
+.danger { background:#fff0f0;color:#d45d69; }
 
 .container {
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 24px 18px 50px;
+  max-width:760px;
+  margin:auto;
+  padding:24px 18px 50px;
 }
 
 .header {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 25px;
+  text-align:center;
+  margin-bottom:25px;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: 900;
-  color: var(--purple-dark);
+  font-size:25px;
+  font-weight:900;
+  color:var(--dark);
 }
 
-.logo span {
-  color: #ff9eb8;
-}
+.logo span { color:#ff9eb8; }
 
 .card {
-  background: white;
-  border-radius: 25px;
-  padding: 28px;
-  box-shadow: 0 12px 40px rgba(80, 60, 140, 0.08);
-  margin-bottom: 18px;
+  background:white;
+  border-radius:25px;
+  padding:28px;
+  box-shadow:0 12px 40px rgba(80,60,140,.08);
+  margin-bottom:18px;
 }
 
-.center {
-  text-align: center;
-}
+.center { text-align:center; }
+.hidden { display:none!important; }
 
-h1 {
-  font-size: 30px;
-  margin: 10px 0;
-}
-
-h2 {
-  font-size: 23px;
-  margin-top: 0;
-}
+h1 { font-size:30px;margin:10px 0; }
+h2 { font-size:23px;margin-top:0; }
 
 p {
-  line-height: 1.6;
-  color: var(--muted);
+  line-height:1.6;
+  color:var(--muted);
 }
 
 .emma {
-  width: 145px;
-  height: 145px;
-  margin: 10px auto 20px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #ffd7e1, #e7dfff);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 82px;
-  box-shadow: 0 10px 25px rgba(120, 101, 216, 0.13);
+  width:145px;
+  height:145px;
+  margin:10px auto 20px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#ffd7e1,#e7dfff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:82px;
+  box-shadow:0 10px 25px rgba(120,101,216,.13);
 }
 
-.emma.talking {
-  animation: bounce 0.7s infinite alternate;
-}
+.emma.talking { animation:bounce .7s infinite alternate; }
 
 @keyframes bounce {
-  from { transform: translateY(0); }
-  to { transform: translateY(-7px); }
+  from { transform:translateY(0); }
+  to { transform:translateY(-7px); }
 }
 
 .age-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  margin: 25px 0;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
+  margin:25px 0;
 }
 
 .age-btn {
-  background: #f0edff;
-  color: var(--purple-dark);
-  padding: 16px 5px;
-  font-size: 18px;
+  background:#f0edff;
+  color:var(--dark);
+  padding:16px 5px;
+  font-size:18px;
 }
 
 .age-btn.selected {
-  background: var(--purple);
-  color: white;
-}
-
-.hidden {
-  display: none !important;
+  background:var(--purple);
+  color:white;
 }
 
 .progress-wrap {
-  background: #eeeaf8;
-  height: 9px;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 15px 0 8px;
+  background:#eeeaf8;
+  height:9px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0 8px;
 }
 
 .progress {
-  width: 0%;
-  height: 100%;
-  background: linear-gradient(90deg, #8b78e9, #ffacc3);
-  transition: width 0.3s;
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,#8b78e9,#ffacc3);
+  transition:width .3s;
 }
 
 .progress-info {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 13px;
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .question {
-  font-size: 25px;
-  font-weight: 700;
-  line-height: 1.4;
-  margin: 25px 0;
-  color: var(--text);
+  font-size:25px;
+  font-weight:700;
+  line-height:1.4;
+  margin:25px 0;
 }
 
 .status {
-  min-height: 25px;
-  color: var(--purple-dark);
-  font-weight: 700;
-  margin: 12px 0;
+  min-height:25px;
+  color:var(--dark);
+  font-weight:700;
+  margin:12px 0;
 }
 
 .answer-box {
-  background: #faf9ff;
-  border: 1px solid #e8e3fa;
-  padding: 15px;
-  border-radius: 15px;
-  min-height: 65px;
-  color: #55516c;
-  line-height: 1.5;
-  margin: 15px 0;
-  text-align: left;
-  overflow-wrap: anywhere;
+  background:#faf9ff;
+  border:1px solid #e8e3fa;
+  padding:15px;
+  border-radius:15px;
+  min-height:65px;
+  color:#55516c;
+  line-height:1.5;
+  margin:15px 0;
+  text-align:left;
+  overflow-wrap:anywhere;
 }
 
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-  margin-top: 20px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  justify-content:center;
+  margin-top:20px;
 }
 
 .controls button {
-  flex: 1;
-  min-width: 130px;
+  flex:1;
+  min-width:130px;
 }
 
-.small {
-  font-size: 13px;
-  color: var(--muted);
-}
+.small { font-size:13px;color:var(--muted); }
 
 .result-group {
-  background: #f2efff;
-  padding: 20px;
-  border-radius: 18px;
-  margin: 15px 0;
+  background:#f2efff;
+  padding:20px;
+  border-radius:18px;
+  margin:15px 0;
 }
 
 .result-group h3 {
-  margin: 0 0 8px;
-  color: var(--purple-dark);
+  margin:0 0 8px;
+  color:var(--dark);
 }
 
 .score-row {
-  display: flex;
-  justify-content: space-between;
-  margin: 12px 0;
-  gap: 10px;
+  display:flex;
+  justify-content:space-between;
+  margin:12px 0;
+  gap:10px;
 }
 
 .score-track {
-  height: 8px;
-  border-radius: 10px;
-  background: #eeeaf8;
-  margin-top: 5px;
-  overflow: hidden;
+  height:8px;
+  border-radius:10px;
+  background:#eeeaf8;
+  margin-top:5px;
+  overflow:hidden;
 }
 
 .score-fill {
-  height: 100%;
-  background: var(--purple);
+  height:100%;
+  background:var(--purple);
 }
 
 .transcript-item {
-  padding: 12px 0;
-  border-bottom: 1px solid #eeeaf5;
-  text-align: left;
+  padding:12px 0;
+  border-bottom:1px solid #eeeaf5;
+  text-align:left;
 }
 
-.transcript-item strong {
-  color: var(--purple-dark);
-}
+.transcript-item strong { color:var(--dark); }
 
-@media(max-width: 500px) {
-  .card { padding: 20px; }
-  h1 { font-size: 25px; }
-  .question { font-size: 21px; }
-  .age-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .age-btn { padding: 13px 2px; }
+@media(max-width:500px) {
+  .card { padding:20px; }
+  h1 { font-size:25px; }
+  .question { font-size:21px; }
+  .age-grid { gap:6px; }
+  .age-btn { padding:13px 2px; }
 }
 </style>
 </head>
@@ -281,143 +242,126 @@ p {
 <body>
 <div class="container">
 
-  <div class="header">
-    <div class="logo">Speakaboo<span> AI</span></div>
+<div class="header">
+  <div class="logo">Speakaboo<span> AI</span></div>
+</div>
+
+<section id="startScreen" class="card center">
+  <div class="emma">👩🏻‍🏫</div>
+  <h1>Let's speak English!</h1>
+  <p>
+    Hi! I'm Emma. I'll be your English-speaking buddy today.
+    Let's talk about things you enjoy!
+  </p>
+
+  <h2>How old are you?</h2>
+
+  <div class="age-grid">
+    <button class="age-btn" data-age="5">5</button>
+    <button class="age-btn" data-age="6">6</button>
+    <button class="age-btn" data-age="7">7</button>
+    <button class="age-btn" data-age="8">8</button>
+    <button class="age-btn" data-age="9">9</button>
+    <button class="age-btn" data-age="10">10</button>
+    <button class="age-btn" data-age="11">11</button>
+    <button class="age-btn" data-age="12">12</button>
+    <button class="age-btn" data-age="13">13</button>
+    <button class="age-btn" data-age="14">14</button>
   </div>
 
-  <!-- START SCREEN -->
-  <section id="startScreen" class="card center">
-    <div class="emma">👩🏻‍🏫</div>
-    <h1>Let's speak English!</h1>
-    <p>
-      Hi! I'm Emma. I'll be your English-speaking buddy today.
-      We'll talk, have fun and discover your English skills.
-    </p>
+  <button class="primary" id="startButton" disabled>
+    Start the test
+  </button>
 
-    <h2>How old are you?</h2>
-    <div class="age-grid" id="ageGrid">
-      <button class="age-btn" data-age="5">5</button>
-      <button class="age-btn" data-age="6">6</button>
-      <button class="age-btn" data-age="7">7</button>
-      <button class="age-btn" data-age="8">8</button>
-      <button class="age-btn" data-age="9">9</button>
-      <button class="age-btn" data-age="10">10</button>
-      <button class="age-btn" data-age="11">11</button>
-      <button class="age-btn" data-age="12">12</button>
-      <button class="age-btn" data-age="13">13</button>
-      <button class="age-btn" data-age="14">14</button>
-    </div>
+  <p class="small">The conversation takes approximately 10 minutes.</p>
+</section>
 
-    <button class="primary" id="startButton" disabled>
-      Start the test
-    </button>
-    <p class="small">The conversation usually takes about 10 minutes.</p>
-  </section>
+<section id="testScreen" class="card center hidden">
+  <div class="progress-info">
+    <span id="stageLabel">Question 1 of 12</span>
+    <span id="timer">00:00</span>
+  </div>
 
-  <!-- TEST SCREEN -->
-  <section id="testScreen" class="card center hidden">
-    <div class="progress-info">
-      <span id="stageLabel">Question 1 of 12</span>
-      <span id="timer">00:00</span>
-    </div>
+  <div class="progress-wrap">
+    <div class="progress" id="progressBar"></div>
+  </div>
 
-    <div class="progress-wrap">
-      <div class="progress" id="progressBar"></div>
-    </div>
+  <div class="emma" id="emmaFace">👩🏻‍🏫</div>
 
-    <div class="emma" id="emmaFace">👩🏻‍🏫</div>
+  <div class="status" id="status">Emma is ready to talk!</div>
+  <div class="question" id="questionText"></div>
 
-    <div class="status" id="status">Emma is ready to talk!</div>
-    <div class="question" id="questionText"></div>
+  <div class="answer-box" id="answerBox">
+    Your answer will appear here...
+  </div>
 
-    <div class="answer-box" id="answerBox">
-      Your answer will appear here...
-    </div>
+  <div class="controls">
+    <button class="primary" id="micButton">🎤 Start speaking</button>
+    <button class="secondary" id="repeatButton">🔊 Repeat</button>
+  </div>
 
-    <div class="controls">
-      <button class="primary" id="micButton">🎤 Start speaking</button>
-      <button class="secondary" id="repeatButton">🔊 Repeat</button>
-    </div>
+  <div class="controls">
+    <button class="secondary" id="skipButton">Skip question</button>
+    <button class="danger" id="finishButton">Finish test</button>
+  </div>
 
-    <div class="controls">
-      <button class="secondary" id="skipButton">Skip question</button>
-      <button class="danger" id="finishButton">Finish test</button>
-    </div>
+  <p class="small">
+    Speak in English. Take your time. Emma is listening!
+  </p>
+</section>
 
-    <p class="small">
-      Speak in English. Take your time. Emma is listening!
-    </p>
-  </section>
+<section id="resultScreen" class="card center hidden">
+  <div class="emma">🌟</div>
+  <h1>Great job!</h1>
+  <p id="resultIntro"></p>
 
-  <!-- RESULT SCREEN -->
-  <section id="resultScreen" class="card center hidden">
-    <div class="emma">🌟</div>
-    <h1>Great job!</h1>
-    <p id="resultIntro">You've completed your English conversation!</p>
+  <div class="result-group">
+    <h3>Recommended group</h3>
+    <h2 id="groupResult"></h2>
+    <p id="groupDescription"></p>
+  </div>
 
-    <div class="result-group">
-      <h3>Recommended group</h3>
-      <h2 id="groupResult">—</h2>
-      <p id="groupDescription"></p>
-    </div>
+  <div class="result-group">
+    <h3>Recommended module</h3>
+    <h2 id="moduleResult"></h2>
+    <p id="moduleDescription"></p>
+  </div>
 
-    <div class="result-group">
-      <h3>Recommended module</h3>
-      <h2 id="moduleResult">—</h2>
-      <p id="moduleDescription"></p>
-    </div>
+  <h2>Speaking profile</h2>
+  <div id="scores"></div>
 
-    <h2>Speaking profile</h2>
-    <div id="scores"></div>
+  <div class="result-group">
+    <h3>What went well</h3>
+    <p id="strengths"></p>
+  </div>
 
-    <div class="result-group">
-      <h3>What went well</h3>
-      <p id="strengths"></p>
-    </div>
+  <div class="result-group">
+    <h3>What to explore with a teacher</h3>
+    <p id="improvements"></p>
+  </div>
 
-    <div class="result-group">
-      <h3>What to explore with a teacher</h3>
-      <p id="improvements"></p>
-    </div>
+  <p class="small">
+    This is a preliminary automated recommendation.
+    A teacher should confirm the final placement.
+  </p>
 
-    <p class="small">
-      This is a preliminary automated recommendation based on the child's
-      recorded answers. A teacher should confirm the final placement.
-    </p>
+  <div class="controls">
+    <button class="primary" id="copyButton">Copy manager report</button>
+    <button class="secondary" id="restartButton">New assessment</button>
+  </div>
 
-    <div class="controls">
-      <button class="primary" id="copyButton">Copy manager report</button>
-      <button class="secondary" id="restartButton">New assessment</button>
-    </div>
-
-    <h2 style="margin-top:30px;">Conversation transcript</h2>
-    <div id="transcript"></div>
-  </section>
+  <h2 style="margin-top:30px">Conversation transcript</h2>
+  <div id="transcript"></div>
+</section>
 
 </div>
 
 <script>
-/* =========================================
-   SPEAKABOO AI — ASSESSMENT LOGIC
-========================================= */
+/* =====================================
+   SPEAKABOO AI — MAIN LOGIC
+===================================== */
 
-const startScreen = document.getElementById("startScreen");
-const testScreen = document.getElementById("testScreen");
-const resultScreen = document.getElementById("resultScreen");
-
-const startButton = document.getElementById("startButton");
-const micButton = document.getElementById("micButton");
-const repeatButton = document.getElementById("repeatButton");
-const skipButton = document.getElementById("skipButton");
-const finishButton = document.getElementById("finishButton");
-
-const questionText = document.getElementById("questionText");
-const answerBox = document.getElementById("answerBox");
-const statusText = document.getElementById("status");
-const progressBar = document.getElementById("progressBar");
-const stageLabel = document.getElementById("stageLabel");
-const timerLabel = document.getElementById("timer");
-const emmaFace = document.getElementById("emmaFace");
+const $ = id => document.getElementById(id);
 
 let selectedAge = null;
 let currentQuestion = 0;
@@ -429,25 +373,28 @@ let startedAt = null;
 let timerInterval = null;
 let speechQueueId = 0;
 let currentPrompt = "";
+let currentAnswer = "";
+let finished = false;
 
 const TOTAL_QUESTIONS = 12;
 
-/* =========================================
-   QUESTIONS BY AGE
-========================================= */
+/*
+  Age-specific questions.
+  Each age group has its own topics and complexity.
+*/
 
 const questionSets = {
   young: [
     "Hello! What's your name?",
-    "What is your favourite toy?",
-    "Do you have a pet? Tell me about it.",
-    "What is your favourite food?",
-    "What do you like to do after school?",
+    "What do you like doing with your friends?",
+    "Tell me about your favourite animal.",
+    "What food do you really like?",
+    "What do you usually do at school?",
     "Tell me about your family.",
-    "What is your favourite colour? Why?",
-    "What games do you like to play?",
-    "What do you usually do in the morning?",
-    "If you could visit any place, where would you go?",
+    "What games do you enjoy playing?",
+    "What is your favourite place to visit?",
+    "What do you like doing after school?",
+    "If you could have any superpower, what would it be?",
     "What makes you happy?",
     "Tell me about your perfect day."
   ],
@@ -455,26 +402,26 @@ const questionSets = {
   middle: [
     "Hi! Can you tell me a little about yourself?",
     "What do you usually do after school?",
-    "Tell me about your best friend.",
-    "What is your favourite subject at school? Why?",
+    "Tell me about your closest friend.",
+    "Which school subject do you enjoy most? Why?",
     "What do you like doing at weekends?",
-    "Describe your favourite place.",
-    "What kind of films or cartoons do you enjoy?",
-    "Tell me about something interesting you did recently.",
-    "If you could learn any new skill, what would it be?",
-    "What would you do if you had a whole day without homework?",
+    "Describe a place you really enjoy visiting.",
+    "What kind of videos, films or cartoons do you like?",
+    "Tell me about something interesting that happened recently.",
+    "If you could learn a new skill, what would it be?",
+    "What would you do if you had a whole day free?",
     "What is something you are really good at?",
-    "Imagine you could travel anywhere. Where would you go and why?"
+    "If you could travel anywhere, where would you go and why?"
   ],
 
   older: [
     "Hi! Could you introduce yourself and tell me about your interests?",
     "How do you usually spend your free time?",
-    "What is something you enjoy learning about?",
+    "What is something you are interested in learning?",
     "Do you prefer studying alone or with other people? Why?",
     "What kind of content do you watch online?",
-    "Tell me about a memorable experience.",
-    "What would you like to change about your school?",
+    "Tell me about an experience you will never forget.",
+    "If you could change one thing about your school, what would it be?",
     "Do you think technology makes life better? Why?",
     "If you could live in another country for a year, where would you go?",
     "What qualities make someone a good friend?",
@@ -483,40 +430,142 @@ const questionSets = {
   ]
 };
 
-const followUps = [
-  "Can you tell me a little more?",
-  "Why do you think so?",
-  "Can you give me an example?",
-  "What happened next?",
-  "How did you feel about it?",
-  "What else can you tell me?"
-];
-
 function getQuestions() {
   if (selectedAge <= 7) return questionSets.young;
   if (selectedAge <= 10) return questionSets.middle;
   return questionSets.older;
 }
 
-/* =========================================
+/* =====================================
+   MEMORY: REMEMBER CHILD'S ANSWERS
+===================================== */
+
+/*
+  Answers are stored in the answers array.
+  Emma can use them when creating later questions.
+  Memory exists during this assessment session.
+*/
+
+function getAllAnswers() {
+  return answers.filter(item =>
+    item.answer &&
+    item.answer !== "Skipped"
+  );
+}
+
+function getPreviousAnswers() {
+  return getAllAnswers().filter(item => !item.followUp);
+}
+
+function getLastAnswer() {
+  const list = getAllAnswers();
+  return list.length ? list[list.length - 1] : null;
+}
+
+function getAnswerWords(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z\s'-]/g, " ")
+    .split(/\s+/)
+    .filter(word => word.length > 3);
+}
+
+/*
+  Extract a topic from the child's answer.
+  This is a simple keyword-based method, not an AI language model.
+*/
+
+function detectTopic(text) {
+  const t = text.toLowerCase();
+
+  const topics = [
+    { name:"football", words:["football","soccer","goal","team","player"] },
+    { name:"basketball", words:["basketball","nba","basket","court"] },
+    { name:"music", words:["music","song","sing","singer","guitar","piano"] },
+    { name:"games", words:["game","gaming","minecraft","roblox","playstation"] },
+    { name:"art", words:["draw","drawing","paint","art","design"] },
+    { name:"reading", words:["book","read","reading","story","novel"] },
+    { name:"animals", words:["dog","cat","animal","horse","pet","rabbit"] },
+    { name:"travel", words:["travel","country","trip","holiday","vacation"] },
+    { name:"technology", words:["computer","technology","phone","coding","robot"] },
+    { name:"school", words:["school","teacher","class","homework","lesson"] },
+    { name:"friends", words:["friend","friends","classmate"] },
+    { name:"family", words:["family","mother","father","sister","brother"] },
+    { name:"sport", words:["sport","swimming","running","tennis","volleyball"] },
+    { name:"films", words:["film","movie","cartoon","series","cinema"] },
+    { name:"food", words:["food","pizza","burger","pasta","chocolate"] }
+  ];
+
+  for (const topic of topics) {
+    if (topic.words.some(word => t.includes(word))) {
+      return topic.name;
+    }
+  }
+
+  const words = getAnswerWords(text);
+  return words.length ? words[0] : null;
+}
+
+/*
+  Use a previous answer to make a later question personal.
+*/
+
+function getRememberedTopic() {
+  const previous = getPreviousAnswers();
+
+  for (let i = previous.length - 1; i >= 0; i--) {
+    const topic = detectTopic(previous[i].answer);
+    if (topic) return topic;
+  }
+
+  return null;
+}
+
+function buildPersonalQuestion() {
+  const topic = getRememberedTopic();
+
+  if (!topic) return null;
+
+  const questions = {
+    football: "You mentioned football earlier. What do you like most about it?",
+    basketball: "You mentioned basketball earlier. Do you enjoy playing it or watching it more?",
+    music: "You mentioned music earlier. What kind of music do you enjoy?",
+    games: "You mentioned games earlier. What do you enjoy most about them?",
+    art: "You mentioned art earlier. What do you like creating?",
+    reading: "You mentioned reading earlier. What kind of stories do you enjoy?",
+    animals: "You mentioned animals earlier. Which animal would you like to know more about?",
+    travel: "You mentioned travelling earlier. What would you like to see in another country?",
+    technology: "You mentioned technology earlier. What technology do you find most interesting?",
+    school: "You mentioned school earlier. What makes a lesson interesting for you?",
+    friends: "You mentioned your friends earlier. What do you enjoy doing together?",
+    family: "You mentioned your family earlier. What do you enjoy doing together?",
+    sport: "You mentioned sport earlier. What do you enjoy most about it?",
+    films: "You mentioned films earlier. What makes a film interesting for you?",
+    food: "You mentioned food earlier. What would your perfect meal look like?"
+  };
+
+  return questions[topic] || null;
+}
+
+/* =====================================
    AGE SELECTION
-========================================= */
+===================================== */
 
 document.querySelectorAll(".age-btn").forEach(button => {
   button.addEventListener("click", () => {
-    document.querySelectorAll(".age-btn").forEach(b => {
-      b.classList.remove("selected");
-    });
+    document.querySelectorAll(".age-btn").forEach(b =>
+      b.classList.remove("selected")
+    );
 
     button.classList.add("selected");
     selectedAge = Number(button.dataset.age);
-    startButton.disabled = false;
+    $("startButton").disabled = false;
   });
 });
 
-/* =========================================
-   SPEECH SYNTHESIS
-========================================= */
+/* =====================================
+   EMMA'S VOICE
+===================================== */
 
 function speak(text, callback) {
   if (!("speechSynthesis" in window)) {
@@ -526,7 +575,7 @@ function speak(text, callback) {
 
   const currentId = ++speechQueueId;
   speechSynthesis.cancel();
-  emmaFace.classList.remove("talking");
+  $("emmaFace").classList.remove("talking");
 
   setTimeout(() => {
     if (currentId !== speechQueueId) return;
@@ -538,19 +587,19 @@ function speak(text, callback) {
 
     utterance.onstart = () => {
       if (currentId === speechQueueId) {
-        emmaFace.classList.add("talking");
+        $("emmaFace").classList.add("talking");
       }
     };
 
     utterance.onend = () => {
       if (currentId !== speechQueueId) return;
-      emmaFace.classList.remove("talking");
+      $("emmaFace").classList.remove("talking");
       if (callback) callback();
     };
 
     utterance.onerror = () => {
       if (currentId !== speechQueueId) return;
-      emmaFace.classList.remove("talking");
+      $("emmaFace").classList.remove("talking");
       if (callback) callback();
     };
 
@@ -558,40 +607,51 @@ function speak(text, callback) {
   }, 200);
 }
 
-/* =========================================
+/* =====================================
    TIMER
-========================================= */
+===================================== */
 
 function startTimer() {
   startedAt = Date.now();
 
   timerInterval = setInterval(() => {
     const seconds = Math.floor((Date.now() - startedAt) / 1000);
-    const minutes = String(Math.floor(seconds / 60)).padStart(2, "0");
-    const remaining = String(seconds % 60).padStart(2, "0");
-    timerLabel.textContent = minutes + ":" + remaining;
+    const minutes = String(Math.floor(seconds / 60)).padStart(2,"0");
+    const remaining = String(seconds % 60).padStart(2,"0");
+    $("timer").textContent = minutes + ":" + remaining;
   }, 1000);
 }
 
-/* =========================================
-   START TEST
-========================================= */
+/* =====================================
+   START ASSESSMENT
+===================================== */
 
-startButton.addEventListener("click", () => {
+$("startButton").addEventListener("click", () => {
   if (!selectedAge) return;
 
-  startScreen.classList.add("hidden");
-  testScreen.classList.remove("hidden");
+  $("startScreen").classList.add("hidden");
+  $("testScreen").classList.remove("hidden");
 
   currentQuestion = 0;
   isFollowUp = false;
   answers = [];
+  finished = false;
 
   startTimer();
-  showQuestion();
+
+  speak(
+    "Hi! I'm Emma. I'm happy to meet you. Let's have a little conversation!",
+    () => showQuestion()
+  );
 });
 
+/* =====================================
+   QUESTION FLOW
+===================================== */
+
 function showQuestion() {
+  if (finished) return;
+
   const questions = getQuestions();
 
   if (currentQuestion >= questions.length) {
@@ -600,66 +660,164 @@ function showQuestion() {
   }
 
   isFollowUp = false;
-  currentPrompt = questions[currentQuestion];
 
-  questionText.textContent = currentPrompt;
-  answerBox.textContent = "Your answer will appear here...";
-  stageLabel.textContent =
+  let question = questions[currentQuestion];
+
+  /*
+    Every third question after the first few:
+    Emma tries to connect the conversation
+    with something the child said earlier.
+  */
+
+  if (
+    currentQuestion >= 3 &&
+    currentQuestion % 3 === 0
+  ) {
+    const personalQuestion = buildPersonalQuestion();
+
+    if (personalQuestion) {
+      question = personalQuestion;
+    }
+  }
+
+  currentPrompt = question;
+
+  $("questionText").textContent = question;
+  $("answerBox").textContent = "Your answer will appear here...";
+  $("answerBox").dataset.finalAnswer = "";
+
+  $("stageLabel").textContent =
     "Question " + (currentQuestion + 1) + " of " + TOTAL_QUESTIONS;
 
-  progressBar.style.width =
+  $("progressBar").style.width =
     (currentQuestion / TOTAL_QUESTIONS * 100) + "%";
 
-  statusText.textContent = "Emma is asking you a question...";
-  speak(currentPrompt);
+  $("status").textContent = "Emma is asking you a question...";
+
+  speak(question);
 }
 
-/* =========================================
+/* =====================================
+   CONTEXTUAL FOLLOW-UP QUESTIONS
+===================================== */
+
+function buildFollowUp(answer) {
+  const words = answer.split(/\s+/).filter(Boolean);
+  const topic = detectTopic(answer);
+  const age = selectedAge;
+
+  if (words.length <= 2) {
+    if (age <= 7) return "Can you tell me a little more?";
+    return "Could you explain a little more?";
+  }
+
+  if (topic === "football" || topic === "basketball" || topic === "sport") {
+    return age <= 10
+      ? "Do you play it with your friends?"
+      : "What do you enjoy most about this sport?";
+  }
+
+  if (topic === "music") {
+    return "Who is your favourite singer or band?";
+  }
+
+  if (topic === "games") {
+    return age <= 10
+      ? "Who do you usually play with?"
+      : "What makes this game interesting for you?";
+  }
+
+  if (topic === "travel") {
+    return "What would you like to do when you get there?";
+  }
+
+  if (topic === "technology") {
+    return "How do you think it helps people?";
+  }
+
+  if (topic === "school") {
+    return "What would make school more interesting for you?";
+  }
+
+  if (topic === "friends") {
+    return "What do you usually enjoy doing together?";
+  }
+
+  if (topic === "animals") {
+    return "Why do you like that animal?";
+  }
+
+  if (topic === "films") {
+    return "Who is your favourite character?";
+  }
+
+  if (topic === "food") {
+    return "Do you enjoy making it or eating it more?";
+  }
+
+  if (age <= 7) {
+    return "Why do you like it?";
+  }
+
+  if (age <= 10) {
+    return "Can you give me an example?";
+  }
+
+  return "Why is that important to you?";
+}
+
+/* =====================================
    SPEECH RECOGNITION
-========================================= */
+===================================== */
 
 function createRecognition() {
   const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
 
   if (!SpeechRecognition) {
-    statusText.textContent =
-      "Speech recognition is not supported in this browser. Try Google Chrome.";
+    $("status").textContent =
+      "Speech recognition is not supported. Please use Google Chrome.";
     return null;
   }
 
   const rec = new SpeechRecognition();
+
   rec.lang = "en-US";
   rec.continuous = false;
   rec.interimResults = true;
   rec.maxAlternatives = 1;
 
+  let finalTranscript = "";
+
   rec.onstart = () => {
     isListening = true;
-    micButton.textContent = "🔴 Listening...";
-    statusText.textContent = "I'm listening. Keep speaking!";
+    finalTranscript = "";
+    $("micButton").textContent = "🔴 Listening...";
+    $("status").textContent = "I'm listening. Keep speaking!";
   };
 
   rec.onresult = event => {
-    let finalText = "";
-    let interimText = "";
+    let interim = "";
 
     for (let i = event.resultIndex; i < event.results.length; i++) {
       const transcript = event.results[i][0].transcript;
 
       if (event.results[i].isFinal) {
-        finalText += transcript;
+        finalTranscript += transcript;
       } else {
-        interimText += transcript;
+        interim += transcript;
       }
     }
 
-    answerBox.textContent = finalText || interimText || "Listening...";
-    answerBox.dataset.finalAnswer = finalText;
+    $("answerBox").textContent =
+      finalTranscript || interim || "Listening...";
+
+    $("answerBox").dataset.finalAnswer = finalTranscript;
   };
 
   rec.onerror = event => {
-    statusText.textContent =
+    $("status").textContent =
       event.error === "not-allowed"
         ? "Please allow microphone access in your browser."
         : "I couldn't hear that clearly. Please try again.";
@@ -667,21 +825,24 @@ function createRecognition() {
 
   rec.onend = () => {
     isListening = false;
-    micButton.textContent = "🎤 Start speaking";
+    $("micButton").textContent = "🎤 Start speaking";
 
-    const answer = (answerBox.dataset.finalAnswer || "").trim();
+    const answer = (
+      $("answerBox").dataset.finalAnswer || ""
+    ).trim();
 
     if (answer) {
       handleAnswer(answer);
-    } else {
-      statusText.textContent = "I didn't catch that. Try speaking again!";
+    } else if (!finished) {
+      $("status").textContent =
+        "I didn't catch that. Please try again!";
     }
   };
 
   return rec;
 }
 
-micButton.addEventListener("click", () => {
+$("micButton").addEventListener("click", () => {
   if (isListening && recognition) {
     recognition.stop();
     return;
@@ -693,61 +854,60 @@ micButton.addEventListener("click", () => {
 
   if (!recognition) return;
 
-  answerBox.textContent = "";
-  answerBox.dataset.finalAnswer = "";
+  $("answerBox").textContent = "";
+  $("answerBox").dataset.finalAnswer = "";
 
   try {
     recognition.start();
   } catch (error) {
-    statusText.textContent = "Please wait a moment and try again.";
+    $("status").textContent = "Please wait a moment and try again.";
   }
 });
 
-/* =========================================
-   ANSWER HANDLING AND FOLLOW-UP
-========================================= */
+/* =====================================
+   SAVE ANSWERS AND USE MEMORY
+===================================== */
 
 function handleAnswer(answer) {
+  if (finished) return;
+
   answers.push({
     question: currentPrompt,
     answer: answer,
     followUp: isFollowUp
   });
 
-  const wordCount = answer.split(/\s+/).filter(Boolean).length;
+  currentAnswer = answer;
 
   if (!isFollowUp) {
     isFollowUp = true;
 
-    let nextQuestion;
-
-    if (wordCount <= 1) {
-      nextQuestion = "Can you say a little more?";
-    } else if (wordCount <= 4) {
-      nextQuestion = "Can you tell me more about that?";
-    } else {
-      nextQuestion =
-        followUps[Math.floor(Math.random() * followUps.length)];
-    }
+    const nextQuestion = buildFollowUp(answer);
 
     currentPrompt = nextQuestion;
-    questionText.textContent = nextQuestion;
-    answerBox.textContent = "Your answer will appear here...";
-    statusText.textContent = "Nice answer! Let's talk a little more.";
-    speak("That's nice! " + nextQuestion);
+
+    $("questionText").textContent = nextQuestion;
+    $("answerBox").textContent = "Your answer will appear here...";
+    $("answerBox").dataset.finalAnswer = "";
+
+    $("status").textContent =
+      "That's interesting! Tell me a little more.";
+
+    speak("That's interesting! " + nextQuestion);
   } else {
     const reactions = [
       "That's interesting! Thank you for sharing.",
       "I love hearing your ideas!",
-      "Great! Let's talk about something else.",
-      "Wonderful! Here's another question.",
-      "Thanks! You're doing great."
+      "Great! You're doing really well.",
+      "Wonderful! Let's talk about something else.",
+      "Thanks for telling me!"
     ];
 
     const reaction =
       reactions[Math.floor(Math.random() * reactions.length)];
 
-    statusText.textContent = reaction;
+    $("status").textContent = reaction;
+
     speak(reaction, () => {
       currentQuestion++;
       showQuestion();
@@ -755,15 +915,15 @@ function handleAnswer(answer) {
   }
 }
 
-/* =========================================
-   REPEAT / SKIP
-========================================= */
+/* =====================================
+   REPEAT AND SKIP
+===================================== */
 
-repeatButton.addEventListener("click", () => {
+$("repeatButton").addEventListener("click", () => {
   speak(currentPrompt);
 });
 
-skipButton.addEventListener("click", () => {
+$("skipButton").addEventListener("click", () => {
   if (isListening && recognition) {
     recognition.stop();
   }
@@ -775,9 +935,9 @@ skipButton.addEventListener("click", () => {
   });
 
   if (!isFollowUp) {
-    currentPrompt = "That's okay! Let's try another question.";
     isFollowUp = true;
-    questionText.textContent = currentPrompt;
+    currentPrompt = "That's okay! Let's try another question.";
+    $("questionText").textContent = currentPrompt;
     speak(currentPrompt);
   } else {
     currentQuestion++;
@@ -785,16 +945,17 @@ skipButton.addEventListener("click", () => {
   }
 });
 
-finishButton.addEventListener("click", finishTest);
+$("finishButton").addEventListener("click", finishTest);
 
-/* =========================================
-   ASSESSMENT
-========================================= */
+/* =====================================
+   PRELIMINARY ASSESSMENT
+===================================== */
 
 function getAssessment() {
-  const validAnswers = answers.filter(a =>
-    a.answer !== "Skipped"
-  );
+  const validAnswers = getAllAnswers();
+
+  const mainAnswers = validAnswers.filter(a => !a.followUp);
+  const followUpAnswers = validAnswers.filter(a => a.followUp);
 
   const allText = validAnswers
     .map(a => a.answer)
@@ -804,13 +965,10 @@ function getAssessment() {
   const words = allText.match(/[a-z']+/g) || [];
   const uniqueWords = new Set(words);
 
-  const mainAnswers = validAnswers.filter(a => !a.followUp);
-  const followUpAnswers = validAnswers.filter(a => a.followUp);
-
   const averageLength = mainAnswers.length
-    ? mainAnswers.reduce((sum, a) => {
-        return sum + a.answer.split(/\s+/).filter(Boolean).length;
-      }, 0) / mainAnswers.length
+    ? mainAnswers.reduce((sum, a) =>
+        sum + a.answer.split(/\s+/).filter(Boolean).length, 0
+      ) / mainAnswers.length
     : 0;
 
   const responseRate = mainAnswers.length / TOTAL_QUESTIONS;
@@ -827,24 +985,19 @@ function getAssessment() {
 
   const fluencyIndicator = Math.min(
     100,
-    Math.round(
-      averageLength * 5 +
-      followUpAnswers.length * 2
-    )
+    Math.round(averageLength * 5 + followUpAnswers.length * 2)
   );
 
   const participationScore = Math.round(responseRate * 100);
 
   const overall =
-    speakingScore * 0.4 +
-    vocabularyScore * 0.3 +
-    fluencyIndicator * 0.2 +
-    participationScore * 0.1;
+    speakingScore * .4 +
+    vocabularyScore * .3 +
+    fluencyIndicator * .2 +
+    participationScore * .1;
 
   let module;
   let group;
-  let moduleDescription;
-  let groupDescription;
 
   if (overall < 25) {
     module = 1;
@@ -867,12 +1020,12 @@ function getAssessment() {
   }
 
   const moduleDescriptions = {
-    1: "First Words — базовая лексика и понимание простых вопросов.",
-    2: "Simple Communication — короткие фразы и простая коммуникация.",
-    3: "Everyday English — общение на знакомые повседневные темы.",
-    4: "Confident Speaking — самостоятельные ответы и небольшие истории.",
-    5: "Fluent Communication — развёрнутые ответы, мнения и сравнения.",
-    6: "Advanced Conversation — свободное общение и аргументация."
+    1:"First Words — базовая лексика и понимание простых вопросов.",
+    2:"Simple Communication — короткие фразы и простая коммуникация.",
+    3:"Everyday English — общение на знакомые повседневные темы.",
+    4:"Confident Speaking — самостоятельные ответы и небольшие истории.",
+    5:"Fluent Communication — развёрнутые ответы, мнения и сравнения.",
+    6:"Advanced Conversation — свободное общение и аргументация."
   };
 
   const groupDescriptions = {
@@ -884,10 +1037,8 @@ function getAssessment() {
       "Рекомендуется работать над свободным общением и сложными темами."
   };
 
-  moduleDescription = moduleDescriptions[module];
-  groupDescription = groupDescriptions[group];
-
   const strengths = [];
+  const improvements = [];
 
   if (averageLength >= 7) {
     strengths.push("Ребёнок даёт развёрнутые ответы.");
@@ -898,7 +1049,7 @@ function getAssessment() {
   }
 
   if (followUpAnswers.length >= 7) {
-    strengths.push("Готов поддерживать диалог и отвечать на дополнительные вопросы.");
+    strengths.push("Поддерживает диалог и отвечает на уточнения.");
   }
 
   if (participationScore >= 80) {
@@ -906,13 +1057,11 @@ function getAssessment() {
   }
 
   if (!strengths.length) {
-    strengths.push("Ребёнок попробовал отвечать на вопросы и участвовал в разговоре.");
+    strengths.push("Ребёнок попробовал отвечать и участвовал в разговоре.");
   }
 
-  const improvements = [];
-
   if (averageLength < 5) {
-    improvements.push("Попробовать развивать ответы: переходить от отдельных слов к предложениям.");
+    improvements.push("Развивать ответы от отдельных слов до предложений.");
   }
 
   if (uniqueWords.size < 25) {
@@ -924,36 +1073,40 @@ function getAssessment() {
   }
 
   if (participationScore < 70) {
-    improvements.push("Проверить комфорт ребёнка при устном общении и понимании вопросов.");
+    improvements.push("Проверить комфорт при устном общении и понимании вопросов.");
   }
 
   if (!improvements.length) {
-    improvements.push("Продолжать развивать свободную речь, подробные ответы и уверенность в разговоре.");
+    improvements.push("Продолжать развивать свободную речь и уверенность в разговоре.");
   }
 
   return {
     group,
     module,
-    moduleDescription,
-    groupDescription,
+    moduleDescription:moduleDescriptions[module],
+    groupDescription:groupDescriptions[group],
     speakingScore,
     vocabularyScore,
     fluencyIndicator,
     participationScore,
-    averageLength: averageLength.toFixed(1),
-    uniqueWords: uniqueWords.size,
-    overall: Math.round(overall),
+    averageLength:averageLength.toFixed(1),
+    uniqueWords:uniqueWords.size,
+    overall:Math.round(overall),
     strengths,
     improvements,
-    validAnswers: validAnswers.length
+    validAnswers:validAnswers.length
   };
 }
 
-/* =========================================
-   FINISH TEST AND SHOW REPORT
-========================================= */
+/* =====================================
+   FINISH AND DISPLAY RESULTS
+===================================== */
 
 function finishTest() {
+  if (finished) return;
+
+  finished = true;
+
   if (isListening && recognition) {
     recognition.stop();
   }
@@ -964,70 +1117,63 @@ function finishTest() {
     speechSynthesis.cancel();
   }
 
-  testScreen.classList.add("hidden");
-  resultScreen.classList.remove("hidden");
+  $("testScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
 
   const result = getAssessment();
 
-  document.getElementById("groupResult").textContent = result.group;
-  document.getElementById("moduleResult").textContent =
-    "Module " + result.module;
+  $("groupResult").textContent = result.group;
+  $("moduleResult").textContent = "Module " + result.module;
 
-  document.getElementById("groupDescription").textContent =
-    result.groupDescription;
+  $("groupDescription").textContent = result.groupDescription;
+  $("moduleDescription").textContent = result.moduleDescription;
+  $("strengths").textContent = result.strengths.join(" ");
+  $("improvements").textContent = result.improvements.join(" ");
 
-  document.getElementById("moduleDescription").textContent =
-    result.moduleDescription;
-
-  document.getElementById("strengths").textContent =
-    result.strengths.join(" ");
-
-  document.getElementById("improvements").textContent =
-    result.improvements.join(" ");
-
-  document.getElementById("resultIntro").textContent =
+  $("resultIntro").textContent =
     "Age: " + selectedAge +
-    " | Duration: " + timerLabel.textContent +
+    " | Duration: " + $("timer").textContent +
     " | Recorded answers: " + result.validAnswers;
 
   const scoreItems = [
-    ["Speaking", result.speakingScore],
-    ["Vocabulary", result.vocabularyScore],
-    ["Fluency indicator", result.fluencyIndicator],
-    ["Response rate", result.participationScore]
+    ["Speaking",result.speakingScore],
+    ["Vocabulary",result.vocabularyScore],
+    ["Fluency indicator",result.fluencyIndicator],
+    ["Response rate",result.participationScore]
   ];
 
-  document.getElementById("scores").innerHTML =
-    scoreItems.map(item => `
-      <div class="score-row">
-        <div style="flex:1;text-align:left">
-          <strong>${item[0]}</strong>
-          <div class="score-track">
-            <div class="score-fill" style="width:${item[1]}%"></div>
-          </div>
+  $("scores").innerHTML = scoreItems.map(item => `
+    <div class="score-row">
+      <div style="flex:1;text-align:left">
+        <strong>${item[0]}</strong>
+        <div class="score-track">
+          <div class="score-fill" style="width:${item[1]}%"></div>
         </div>
-        <strong>${item[1]}%</strong>
       </div>
-    `).join("");
+      <strong>${item[1]}%</strong>
+    </div>
+  `).join("");
 
   renderTranscript();
-
   window.currentAssessment = result;
 }
 
-/* =========================================
+/* =====================================
    TRANSCRIPT
-========================================= */
+===================================== */
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
 function renderTranscript() {
-  const transcript = document.getElementById("transcript");
-
-  if (!answers.length) {
-    transcript.innerHTML = "<p>No answers recorded.</p>";
-    return;
-  }
-
-  transcript.innerHTML = answers.map((item, index) => `
+  $("transcript").innerHTML = answers.map((item,index) => `
     <div class="transcript-item">
       <strong>${index + 1}. ${escapeHTML(item.question)}</strong>
       <p>${escapeHTML(item.answer)}</p>
@@ -1035,24 +1181,14 @@ function renderTranscript() {
   `).join("");
 }
 
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
-
-/* =========================================
+/* =====================================
    MANAGER REPORT
-========================================= */
+===================================== */
 
-document.getElementById("copyButton").addEventListener("click", () => {
+$("copyButton").addEventListener("click", () => {
   const result = window.currentAssessment;
 
-  const transcriptText = answers.map((item, index) =>
+  const transcriptText = answers.map((item,index) =>
     `${index + 1}. ${item.question}\nAnswer: ${item.answer}`
   ).join("\n\n");
 
@@ -1061,7 +1197,7 @@ SPEAKABOO AI — STUDENT ASSESSMENT
 
 Age: ${selectedAge}
 Date: ${new Date().toLocaleDateString()}
-Duration: ${timerLabel.textContent}
+Duration: ${$("timer").textContent}
 
 RECOMMENDED GROUP:
 ${result.group}
@@ -1083,19 +1219,19 @@ ${result.strengths.join("\n")}
 Areas to explore:
 ${result.improvements.join("\n")}
 
-TRANSCRIPT:
+FULL CONVERSATION:
 ${transcriptText}
 
 IMPORTANT:
-This is a preliminary automated recommendation based on browser speech recognition and simple response indicators. It is not a validated English proficiency test. Final placement should be confirmed by a teacher.
+Preliminary automated recommendation based on browser speech recognition and simple response indicators. It is not a validated English proficiency test. Final placement should be confirmed by a teacher.
   `.trim();
 
   if (navigator.clipboard && window.isSecureContext) {
-    navigator.clipboard.writeText(report).then(() => {
-      document.getElementById("copyButton").textContent = "Copied!";
-    }).catch(() => {
-      fallbackCopy(report);
-    });
+    navigator.clipboard.writeText(report)
+      .then(() => {
+        $("copyButton").textContent = "Copied!";
+      })
+      .catch(() => fallbackCopy(report));
   } else {
     fallbackCopy(report);
   }
@@ -1109,19 +1245,19 @@ function fallbackCopy(text) {
 
   try {
     document.execCommand("copy");
-    document.getElementById("copyButton").textContent = "Copied!";
+    $("copyButton").textContent = "Copied!";
   } catch (error) {
-    alert("Copy failed. Please select and copy the report manually.");
+    alert("Copy failed. Please copy the report manually.");
   }
 
   textarea.remove();
 }
 
-/* =========================================
+/* =====================================
    RESTART
-========================================= */
+===================================== */
 
-document.getElementById("restartButton").addEventListener("click", () => {
+$("restartButton").addEventListener("click", () => {
   if ("speechSynthesis" in window) {
     speechSynthesis.cancel();
   }
@@ -1134,34 +1270,34 @@ document.getElementById("restartButton").addEventListener("click", () => {
   answers = [];
   recognition = null;
   isListening = false;
-  startedAt = null;
+  finished = false;
+  currentPrompt = "";
+  currentAnswer = "";
 
-  timerLabel.textContent = "00:00";
+  $("timer").textContent = "00:00";
+  $("progressBar").style.width = "0%";
+  $("copyButton").textContent = "Copy manager report";
 
-  document.querySelectorAll(".age-btn").forEach(button => {
-    button.classList.remove("selected");
-  });
+  document.querySelectorAll(".age-btn").forEach(button =>
+    button.classList.remove("selected")
+  );
 
-  startButton.disabled = true;
+  $("startButton").disabled = true;
 
-  document.getElementById("copyButton").textContent =
-    "Copy manager report";
-
-  resultScreen.classList.add("hidden");
-  startScreen.classList.remove("hidden");
+  $("resultScreen").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
 });
 
-/* =========================================
-   BROWSER CHECK
-========================================= */
+/* =====================================
+   BROWSER SUPPORT
+===================================== */
 
-if (!("webkitSpeechRecognition" in window) &&
-    !("SpeechRecognition" in window)) {
-  console.warn(
-    "Speech recognition is not supported. Use Google Chrome."
-  );
+if (
+  !("webkitSpeechRecognition" in window) &&
+  !("SpeechRecognition" in window)
+) {
+  console.warn("Use Google Chrome for speech recognition.");
 }
 </script>
-
 </body>
 </html>
