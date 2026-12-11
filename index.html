@@ -310,69 +310,112 @@ function findWord(text, words) {
 function analyzeAnswer(answer) {
   const text = answer.toLowerCase().trim();
 
+  const reactions = [
+    "That's lovely!",
+    "Oh, really? That's so interesting!",
+    "Wow! I love your answer!",
+    "That's wonderful! Tell me more!",
+    "You're doing great!"
+  ];
+
+  const randomReaction = () =>
+    reactions[Math.floor(Math.random() * reactions.length)];
+
   if (current === 0) {
+    const nameMatch = answer.match(/\b(?:my name is|i am|i'm|it's)\s+([a-z]+)/i);
+    const name = nameMatch ? nameMatch[1] : "";
+
+    if (name) {
+      return "Hello, " + name + "! It's so lovely to meet you!";
+    }
+
     return "It's lovely to meet you! I'm so happy you're here!";
   }
 
   if (current === 1) {
-    const age = text.match(/\b([5-9]|1[0-4])\b/);
+    const numberWords = {
+      five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+      ten: 10, eleven: 11, twelve: 12,
+      thirteen: 13, fourteen: 14
+    };
+
+    const ageMatch = text.match(/\b([5-9]|1[0-4])\b/);
+    const wordMatch = Object.keys(numberWords).find(word =>
+      new RegExp("\\b" + word + "\\b").test(text)
+    );
+
+    const age = ageMatch
+      ? ageMatch[1]
+      : wordMatch
+        ? numberWords[wordMatch]
+        : null;
 
     if (age) {
-      return "Wow! " + age[0] + "! That's wonderful!";
+      return "Wow! " + age + " years old! That's wonderful!";
     }
 
-    return "Thank you for telling me! That's great!";
+    return "Thank you for telling me! That's lovely!";
   }
 
   if (current === 2) {
-    const animal = findWord(text, [
-      "cat", "cats", "dog", "dogs", "lion", "tiger",
-      "elephant", "rabbit", "bird", "fish", "horse",
-      "monkey", "panda", "dolphin", "bear", "fox",
-      "turtle", "hamster", "parrot"
-    ]);
+    const animals = [
+      "elephant", "dolphin", "hamster", "turtle",
+      "rabbit", "monkey", "parrot", "panda",
+      "tiger", "horse", "bird", "fish",
+      "lion", "bear", "fox", "cat", "dog"
+    ];
+
+    const animal = findWord(text, animals);
 
     if (animal) {
-      const plural = animal.endsWith("s") ? animal : animal + "s";
-      return "Oh, " + plural + "! That's lovely! I love animals too!";
+      const questions = [
+        "Why do you like " + animal + "s?",
+        "Do you have a " + animal + " at home?",
+        "What do you like most about " + animal + "s?"
+      ];
+
+      return "Oh, " + animal + "s! I love them too! " +
+        questions[Math.floor(Math.random() * questions.length)];
     }
 
-    return "That's interesting! Animals are amazing, aren't they?";
+    return "Animals are amazing! I wonder which one is your favourite!";
   }
 
   if (current === 3) {
-    const colour = findWord(text, [
-      "red", "blue", "green", "yellow", "pink",
-      "purple", "orange", "black", "white", "brown",
-      "grey", "gray"
-    ]);
+    const colours = [
+      "purple", "yellow", "orange", "green",
+      "black", "white", "brown", "pink",
+      "blue", "red", "grey", "gray"
+    ];
+
+    const colour = findWord(text, colours);
 
     if (colour) {
-      return "Oh, " + colour + "! What a beautiful colour! I like it!";
+      return "Oh, " + colour + "! That's a beautiful colour! " +
+        "I think it looks amazing!";
     }
 
-    return "That's a lovely choice! I like your answer!";
+    return "That's an interesting choice! Colours make the world beautiful!";
   }
 
   if (current === 4) {
     const activities = [
-      "football", "soccer", "basketball", "tennis",
-      "swimming", "dancing", "singing", "drawing",
-      "reading", "gaming", "games", "running",
-      "playing", "cooking", "painting", "music",
-      "watching"
+      "basketball", "football", "swimming", "drawing",
+      "dancing", "singing", "reading", "cooking",
+      "painting", "running", "tennis", "gaming",
+      "music", "games"
     ];
 
     const activity = findWord(text, activities);
 
     if (activity) {
-      return "Oh, " + activity + "! That sounds like so much fun!";
+      return "Oh, you like " + activity + "! That sounds so much fun! " +
+        "You're doing amazing!";
     }
 
-    return "That sounds wonderful! I love hearing about your hobbies!";
+    return "Wow! That sounds like a lot of fun! " + randomReaction();
   }
-
-  return "Amazing! Thank you for sharing!";
+  
 }
 
 function micDemo() {
